@@ -1,0 +1,13 @@
+{
+  "name": "backend-demo",
+  "version": "1.0.0",
+  "description": "Basic Node.js Backend Project",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
+
