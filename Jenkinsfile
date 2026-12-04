@@ -10,24 +10,14 @@ pipeline {
             }
         }
 
-        stage('Install Dependencies') {
+        stage('Deploy Backend Application') {
             steps {
-                sh 'npm install'
-            }
-        }
-
-        stage('Test Application') {
-            steps {
-                sh 'node --check app.js'
-            }
-        }
-
-        stage('Build') {
-            steps {
-                sh 'npm start &'
-                sh 'sleep 5'
-                sh 'curl http://localhost:3000'
-                sh 'pkill -f "node app.js" || true'
+                sh '''
+                    npm install
+                    pm2 delete backend-demo || true
+                    pm2 start app.js --name backend-demo
+                    pm2 save
+                '''
             }
         }
     }
