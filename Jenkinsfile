@@ -11,7 +11,7 @@ pipeline {
             steps {
                 git branch: 'main',
                     credentialsId: 'project-git',
-                    url:'git@github.com:logaprasathkiaq/demo_backend.git'
+                    url:'https://github.com/logaprasathkiaq/demo_backend.git'
             }
         }
 
