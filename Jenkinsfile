@@ -19,17 +19,14 @@ pipeline {
     steps {
         sshagent(credentials: ['ec2_key']) {
 
-            // Step 1: Copy cloned repo to EC2
-            sh '''
-            scp -o StrictHostKeyChecking=no -r ${WORKSPACE}/. ubuntu@${EC2_IP}:/home/ubuntu/
-            '''
-
             // Step 2: SSH into EC2 and build
             sh '''
             ssh -o StrictHostKeyChecking=no ubuntu@${EC2_IP} '
             set -e
             cd /home/ubuntu/
+            git clone https://github.com/logaprasathkiaq/demo_backend.git
 
+            cd demo_backend
             docker stop bkapp || true
             docker rm bkapp || true
             docker rmi bkimage || true
