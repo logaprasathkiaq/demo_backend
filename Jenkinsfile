@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        EC2_IP = "52.66.188.69"
+        EC2_IP = "15.207.222.69"
     }
 
     stages {
@@ -10,8 +10,8 @@ pipeline {
         stage('clone backend repo') {
             steps {
                 git branch: 'main',
-                    credentialsId: 'github-credentials',
-                    url:'https://github.com/akshayshetty709/abc-backend.git'
+                    credentialsId: 'project-git',
+                    url:'git@github.com:logaprasathkiaq/demo_backend.git'
             }
         }
 
